@@ -15,6 +15,38 @@ Each top-level directory is a "package". `stow <pkg>` symlinks the contents into
 
 The `agents/` submodule is itself a Stow directory. Install the common `shared` and `pi` packages plus exactly one machine profile (`pi-personal` or `pi-holistics`). It is stowed with `--no-folding` so credentials, sessions, caches, and other runtime state remain outside the repository. See [agents/README.md](agents/README.md) for profile testing and installation details.
 
+## Pi profiles
+
+Ordinary `pi` uses the profile installed globally on the machine. To switch from
+personal to Holistics:
+
+```sh
+stow --dir="$HOME/dotfiles/agents" --target="$HOME" \
+  --no-folding --delete pi-personal
+
+stow --dir="$HOME/dotfiles/agents" --target="$HOME" \
+  --no-folding --restow pi pi-holistics
+```
+
+To switch from Holistics back to personal:
+
+```sh
+stow --dir="$HOME/dotfiles/agents" --target="$HOME" \
+  --no-folding --delete pi-holistics
+
+stow --dir="$HOME/dotfiles/agents" --target="$HOME" \
+  --no-folding --restow pi pi-personal
+```
+
+Restart Pi after switching. To run or inspect another profile without changing
+the globally installed profile:
+
+```sh
+pi-profile list
+pi-profile inspect holistics
+pi-profile run holistics
+```
+
 ## Packages
 
 - `git/` — `.gitconfig` (with delta), `.gitignore_global`
