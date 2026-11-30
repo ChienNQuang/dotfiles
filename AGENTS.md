@@ -4,10 +4,10 @@ Personal dotfiles managed with GNU Stow. Each top-level directory is a Stow
 package that mirrors paths under `$HOME`.
 
 `agents/` is a git submodule pointing at `ChienNQuang/agent-dotfiles`. It is a
-nested Stow directory with common packages (`shared`, `pi`, `claude`) and
-mutually exclusive Pi profiles (`pi-personal`, `pi-holistics`). Install `pi`
-plus exactly one Pi profile. Read `agents/AGENTS.md` before editing anything
-inside it.
+nested Stow directory with common packages (`shared`, `pi`, `claude`) and Pi
+profiles (`pi-personal`, `pi-holistics`) launched through `ppi`. The profile
+packages install under distinct paths and may coexist. Read `agents/AGENTS.md`
+before editing anything inside it.
 
 ## Committing changes under agents/
 

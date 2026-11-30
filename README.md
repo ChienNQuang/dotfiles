@@ -8,44 +8,43 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/).
 git clone --recurse-submodules https://github.com/ChienNQuang/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 stow git ghostty zed
-stow --dir="$HOME/dotfiles/agents" --target="$HOME" --no-folding shared pi pi-personal claude
+stow --dir="$HOME/dotfiles/agents" --target="$HOME" --no-folding shared pi pi-personal pi-holistics claude
+npm install -g pi-profiles
+ppi set-default personal
 ```
 
 Each top-level directory is a "package". `stow <pkg>` symlinks the contents into `$HOME`.
 
-The `agents/` submodule is itself a Stow directory. Install the common `shared` and `pi` packages plus exactly one machine profile (`pi-personal` or `pi-holistics`). It is stowed with `--no-folding` so credentials, sessions, caches, and other runtime state remain outside the repository. See [agents/README.md](agents/README.md) for profile testing and installation details.
+The `agents/` submodule is itself a Stow directory. The common `shared` and `pi` packages can be installed alongside either or both profile packages. Profiles live under `~/.pi/profiles/` and are launched through [`ppi`](https://github.com/chaychoong/pi-profiles). It is stowed with `--no-folding` so credentials, sessions, caches, and other runtime state remain outside the repository. See [agents/README.md](agents/README.md) for installation details.
 
 ## Pi profiles
 
-Ordinary `pi` uses the profile installed globally on the machine. To switch from
-personal to Holistics:
+Install the profile manager once:
 
 ```sh
-stow --dir="$HOME/dotfiles/agents" --target="$HOME" \
-  --no-folding --delete pi-personal
-
-stow --dir="$HOME/dotfiles/agents" --target="$HOME" \
-  --no-folding --restow pi pi-holistics
+npm install -g pi-profiles
 ```
 
-To switch from Holistics back to personal:
+Both profiles can coexist. Choose the default independently on each machine and
+launch Pi through `ppi`:
 
 ```sh
-stow --dir="$HOME/dotfiles/agents" --target="$HOME" \
-  --no-folding --delete pi-holistics
-
-stow --dir="$HOME/dotfiles/agents" --target="$HOME" \
-  --no-folding --restow pi pi-personal
+ppi list
+ppi set-default personal
+ppi use personal
+ppi use holistics
 ```
 
-Restart Pi after switching. To run or inspect another profile without changing
-the globally installed profile:
+With a default selected, `ppi` launches it directly. Pass ordinary Pi arguments
+after `--`:
 
 ```sh
-pi-profile list
-pi-profile inspect holistics
-pi-profile run holistics
+ppi
+ppi use holistics -- --model openai-codex/gpt-5.6-sol
+ppi use personal -- -p "Summarize this repository"
 ```
+
+Ordinary `pi` still uses the unprofiled base configuration.
 
 ## Packages
 
